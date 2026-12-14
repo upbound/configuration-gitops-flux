@@ -87,7 +87,6 @@ _items = [
                 values = {
                     gitRepository = {
                         spec = {
-                            gitImplementation = "go-git"
                             timeout = _gitTimeout
                             interval = _gitInterval
                             url = _gitUrl
