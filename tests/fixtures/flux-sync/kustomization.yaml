@@ -1,0 +1,7 @@
+# Synced by Flux in the e2e test (tests/e2etest-xflux): plain Kubernetes
+# objects only, so the Kustomization can become Ready on a bare EKS cluster
+# and the test proves that Flux actually syncs.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - configmap.yaml
