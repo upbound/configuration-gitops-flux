@@ -85,11 +85,14 @@ _items = [
                             }
                             source = {
                                 git = {
-                                    url = "https://github.com/upbound/platform-ref-aws/"
+                                    # Plain Kubernetes objects: the EKS cluster has no
+                                    # Crossplane, and sync-flux waits for the Kustomization
+                                    # to become Ready, so this proves Flux syncs.
+                                    url = "https://github.com/upbound/configuration-gitops-flux"
                                     ref = { name = "refs/heads/main" }
                                     interval = "5m0s"
                                     timeout = "60s"
-                                    path = "/"
+                                    path = "./tests/fixtures/flux-sync"
                                 }
                             }
                         }
