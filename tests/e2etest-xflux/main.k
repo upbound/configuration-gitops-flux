@@ -18,39 +18,6 @@ _items = [
             manifests: [
                 {
                     apiVersion: "aws.platform.upbound.io/v1alpha1"
-                    kind: "Network"
-                    metadata.name: "configuration-gitops-flux-network"
-                    metadata.namespace: "default"
-                    spec.parameters = {
-                        id: "uptest-gitops-flux-cluster"
-                        region: "us-west-1"
-                        vpcCidrBlock: "192.168.0.0/16"
-                        subnets: [
-                            {
-                                availabilityZone: "us-west-1b"
-                                type: "public"
-                                cidrBlock: "192.168.0.0/18"
-                            }
-                            {
-                                availabilityZone: "us-west-1c"
-                                type: "public"
-                                cidrBlock: "192.168.64.0/18"
-                            }
-                            {
-                                availabilityZone: "us-west-1b"
-                                type: "private"
-                                cidrBlock: "192.168.128.0/18"
-                            }
-                            {
-                                availabilityZone: "us-west-1c"
-                                type: "private"
-                                cidrBlock: "192.168.192.0/18"
-                            }
-                        ]
-                    }
-                }
-                {
-                    apiVersion: "aws.platform.upbound.io/v1alpha1"
                     kind: "EKS"
                     metadata.name: "configuration-gitops-flux-cluster"
                     metadata.namespace: "default"
@@ -134,6 +101,43 @@ _items = [
                                 roleARN = "arn:aws:iam::609897127049:role/solutions-e2e-provider-aws"
                             }
                         }
+                    }
+                }
+                # Not a manifest: up deletes manifests all at once, and in-cluster
+                # controllers (public subnets) lose the AWS APIs with the network's
+                # routes before they delete their volumes and load balancers. The
+                # workflow deletes extraResources after everything else.
+                {
+                    apiVersion: "aws.platform.upbound.io/v1alpha1"
+                    kind: "Network"
+                    metadata.name: "configuration-gitops-flux-network"
+                    metadata.namespace: "default"
+                    spec.parameters = {
+                        id: "uptest-gitops-flux-cluster"
+                        region: "us-west-1"
+                        vpcCidrBlock: "192.168.0.0/16"
+                        subnets: [
+                            {
+                                availabilityZone: "us-west-1b"
+                                type: "public"
+                                cidrBlock: "192.168.0.0/18"
+                            }
+                            {
+                                availabilityZone: "us-west-1c"
+                                type: "public"
+                                cidrBlock: "192.168.64.0/18"
+                            }
+                            {
+                                availabilityZone: "us-west-1b"
+                                type: "private"
+                                cidrBlock: "192.168.128.0/18"
+                            }
+                            {
+                                availabilityZone: "us-west-1c"
+                                type: "private"
+                                cidrBlock: "192.168.192.0/18"
+                            }
+                        ]
                     }
                 }
             ]
