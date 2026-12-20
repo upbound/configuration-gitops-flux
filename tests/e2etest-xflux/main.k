@@ -104,7 +104,7 @@ _items = [
                     apiVersion: "pkg.crossplane.io/v1"
                     kind: "Configuration"
                     metadata.name: "configuration-aws-eks"
-                    spec.package: "xpkg.upbound.io/upbound/configuration-aws-eks:v2.3.0"
+                    spec.package: "xpkg.upbound.io/upbound/configuration-aws-eks:v2.4.0"
                 }
                 {
                     apiVersion: "pkg.crossplane.io/v1"
