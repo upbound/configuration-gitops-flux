@@ -11,7 +11,7 @@ _items = [
         metadata.name: "flux-e2e-test"
         spec= {
             crossplane = {
-                version = "2.5.0-up.1"
+                version = "2.5.0-up.2"
                 autoUpgrade.channel = "Rapid"
             }
             defaultConditions: ["Ready"]
